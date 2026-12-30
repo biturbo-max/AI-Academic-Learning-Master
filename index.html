@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="AI 학습 코치와 함께 질문하고, 이해하고, 성장하세요."
+    />
+    <meta name="theme-color" content="#f5f7fb" />
+    <title>AI 학습 코치 | Academic Learning</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family:
+          Inter, Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI",
+          sans-serif;
+        color: #17233b;
+        background: #f5f7fb;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        --ink: #17233b;
+        --muted: #78849b;
+        --line: #e8ecf3;
+        --blue: #4667e8;
+        --navy: #172541;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-width: 320px;
+        min-height: 100vh;
+        margin: 0;
+      }
+
+      button,
+      a {
+        font: inherit;
+      }
+
+      .app {
+        min-height: 100vh;
+      }
+
+      .sidebar {
+        position: fixed;
+        inset: 0 auto 0 0;
+        z-index: 2;
+        display: flex;
+        width: 248px;
+        flex-direction: column;
+        padding: 28px 18px 20px;
+        color: #fff;
+        background:
+          radial-gradient(ellipse at 0% 0%, rgb(91 116 211 / 28%), transparent 42%),
+          var(--navy);
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        padding: 0 10px;
+        color: #fff;
+        text-decoration: none;
+      }
+
+      .brand-mark {
+        display: grid;
+        width: 38px;
+        height: 38px;
+        flex: 0 0 38px;
+        place-items: center;
+        border: 1px solid rgb(255 255 255 / 24%);
+        border-radius: 12px;
+        background: linear-gradient(145deg, #788bff, #5265de);
+        box-shadow: 0 7px 18px rgb(65 87 195 / 32%);
+        font-size: 15px;
+        font-weight: 800;
+        letter-spacing: -0.06em;
+      }
+
+      .brand-name {
+        display: block;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+      }
+
+      .brand-caption {
+        display: block;
+        margin-top: 3px;
+        color: #aab6d0;
+        font-size: 10px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .nav-label {
+        margin: 46px 10px 12px;
+        color: #8593b1;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+      }
+
+      .nav {
+        display: grid;
+        gap: 5px;
+      }
+
+      .nav-item {
+        display: flex;
+        min-height: 45px;
+        align-items: center;
+        gap: 12px;
+        padding: 0 12px;
+        border: 1px solid transparent;
+        border-radius: 11px;
+        color: #b7c1d6;
+        font-size: 13px;
+        text-decoration: none;
+        transition:
+          background 160ms ease,
+          color 160ms ease,
+          border-color 160ms ease;
+      }
+
+      .nav-item:hover {
+        color: #fff;
+        background: rgb(255 255 255 / 7%);
+      }
+
+      .nav-item[aria-current="page"] {
+        border-color: rgb(255 255 255 / 9%);
+        color: #fff;
+        background: linear-gradient(100deg, rgb(105 126 237 / 31%), rgb(105 126 237 / 13%));
+        box-shadow: inset 3px 0 #91a1ff;
+      }
+
+      .nav-icon {
+        display: grid;
+        width: 19px;
+        place-items: center;
+        color: #99a8c9;
+        font-size: 16px;
+      }
+
+      .nav-item[aria-current="page"] .nav-icon {
+        color: #b8c2ff;
+      }
+
+      .sidebar-spacer {
+        flex: 1;
+      }
+
+      .sidebar-note {
+        margin: 0 4px 18px;
+        padding: 16px 14px;
+        border: 1px solid rgb(255 255 255 / 9%);
+        border-radius: 14px;
+        background: rgb(255 255 255 / 5%);
+      }
+
+      .note-top {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: #fff;
+        font-size: 12px;
+        font-weight: 650;
+      }
+
+      .sparkle {
+        color: #a9b5ff;
+      }
+
+      .sidebar-note p {
+        margin: 9px 0 0;
+        color: #aab6d0;
+        font-size: 11px;
+        line-height: 1.65;
+      }
+
+      .profile {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        padding: 15px 8px 0;
+        border-top: 1px solid rgb(255 255 255 / 10%);
+      }
+
+      .avatar {
+        display: grid;
+        width: 35px;
+        height: 35px;
+        flex: 0 0 35px;
+        place-items: center;
+        border: 1px solid rgb(255 255 255 / 18%);
+        border-radius: 50%;
+        color: #fff;
+        background: linear-gradient(145deg, #f3b99e, #d88788);
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .profile-name {
+        color: #f6f7fb;
+        font-size: 12px;
+        font-weight: 650;
+      }
+
+      .profile-subtitle {
+        margin-top: 3px;
+        color: #8d9ab6;
+        font-size: 10px;
+      }
+
+      .main {
+        min-height: 100vh;
+        margin-left: 248px;
+      }
+
+      .topbar {
+        display: flex;
+        height: 76px;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 clamp(24px, 5vw, 72px);
+        border-bottom: 1px solid #e9edf4;
+        background: rgb(255 255 255 / 76%);
+      }
+
+      .breadcrumb {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        color: #8a94a8;
+        font-size: 12px;
+      }
+
+      .breadcrumb strong {
+        color: #34415b;
+        font-weight: 600;
+      }
+
+      .breadcrumb-separator {
+        color: #c4cad5;
+      }
+
+      .topbar-right {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .date-label {
+        color: #929caf;
+        font-size: 11px;
+      }
+
+      .top-avatar {
+        display: grid;
+        width: 34px;
+        height: 34px;
+        place-items: center;
+        border: 2px solid #fff;
+        border-radius: 50%;
+        color: #fff;
+        background: linear-gradient(145deg, #f3b99e, #d88788);
+        box-shadow: 0 2px 8px rgb(28 43 75 / 12%);
+        font-size: 11px;
+        font-weight: 700;
+      }
+
+      .content {
+        width: min(1120px, 100%);
+        margin: 0 auto;
+        padding: 46px clamp(24px, 5vw, 72px) 48px;
+      }
+
+      .intro {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 24px;
+        margin-bottom: 25px;
+      }
+
+      .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 12px;
+        color: var(--blue);
+        font-size: 11px;
+        font-weight: 750;
+        letter-spacing: 0.12em;
+      }
+
+      .eyebrow-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #6b83f1;
+        box-shadow: 0 0 0 4px #e8ecff;
+      }
+
+      h1 {
+        margin: 0;
+        color: #18243d;
+        font-size: clamp(26px, 3vw, 35px);
+        font-weight: 730;
+        letter-spacing: -0.055em;
+        line-height: 1.28;
+      }
+
+      .intro-copy {
+        margin: 10px 0 0;
+        color: #79859a;
+        font-size: 13px;
+        line-height: 1.7;
+      }
+
+      .session-pill {
+        display: inline-flex;
+        flex: 0 0 auto;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 4px;
+        padding: 9px 12px;
+        border: 1px solid #e4e9f2;
+        border-radius: 999px;
+        color: #64718a;
+        background: #fff;
+        font-size: 11px;
+        font-weight: 600;
+        box-shadow: 0 2px 8px rgb(36 53 89 / 3%);
+      }
+
+      .session-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #53bd8e;
+        box-shadow: 0 0 0 3px #e6f7ef;
+      }
+
+      .chat-card {
+        overflow: hidden;
+        border: 1px solid #e5eaf2;
+        border-radius: 18px;
+        background: #fff;
+        box-shadow:
+          0 12px 35px rgb(34 51 84 / 5%),
+          0 2px 7px rgb(34 51 84 / 3%);
+      }
+
+      .chat-card-header {
+        display: flex;
+        min-height: 62px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 0 20px;
+        border-bottom: 1px solid #edf0f5;
+        background: #fff;
+      }
+
+      .assistant-info {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+      }
+
+      .assistant-mark {
+        display: grid;
+        width: 34px;
+        height: 34px;
+        place-items: center;
+        border: 1px solid #e8eaff;
+        border-radius: 11px;
+        color: #596cde;
+        background: linear-gradient(145deg, #f2f4ff, #e8ecff);
+        font-size: 16px;
+      }
+
+      .assistant-name {
+        color: #27344e;
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .assistant-caption {
+        margin-top: 3px;
+        color: #929caf;
+        font-size: 10px;
+      }
+
+      .secure-label {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        color: #8b96a9;
+        font-size: 10px;
+      }
+
+      .secure-label svg {
+        width: 13px;
+        height: 13px;
+        color: #6d81d9;
+      }
+
+      .chat-frame {
+        display: block;
+        width: 100%;
+        height: min(66vh, 690px);
+        min-height: 480px;
+        border: 0;
+        background: #fff;
+      }
+
+      .below-note {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        margin: 16px 3px 0;
+        color: #8b96a8;
+        font-size: 10px;
+        line-height: 1.6;
+      }
+
+      .info-icon {
+        display: grid;
+        width: 16px;
+        height: 16px;
+        flex: 0 0 16px;
+        place-items: center;
+        border: 1px solid #cbd3e1;
+        border-radius: 50%;
+        color: #8290a6;
+        font-size: 10px;
+        font-weight: 700;
+      }
+
+      @media (max-width: 760px) {
+        .sidebar {
+          position: static;
+          width: auto;
+          height: 64px;
+          flex-direction: row;
+          align-items: center;
+          padding: 0 19px;
+        }
+
+        .brand {
+          padding: 0;
+        }
+
+        .brand-mark {
+          width: 34px;
+          height: 34px;
+          flex-basis: 34px;
+          border-radius: 10px;
+        }
+
+        .nav-label,
+        .nav,
+        .sidebar-spacer,
+        .sidebar-note,
+        .profile {
+          display: none;
+        }
+
+        .main {
+          min-height: calc(100vh - 64px);
+          margin-left: 0;
+        }
+
+        .topbar {
+          height: 57px;
+          padding: 0 20px;
+        }
+
+        .date-label {
+          display: none;
+        }
+
+        .content {
+          padding: 31px 18px 30px;
+        }
+
+        .intro {
+          align-items: flex-start;
+          margin-bottom: 20px;
+        }
+
+        .intro-copy {
+          max-width: 420px;
+          font-size: 12px;
+        }
+
+        .session-pill {
+          margin-top: 2px;
+          padding: 8px 10px;
+          font-size: 10px;
+        }
+
+        .chat-card {
+          border-radius: 14px;
+        }
+
+        .chat-card-header {
+          min-height: 57px;
+          padding: 0 14px;
+        }
+
+        .chat-frame {
+          height: 68vh;
+          min-height: 440px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .intro {
+          display: block;
+        }
+
+        .session-pill {
+          margin-top: 14px;
+        }
+
+        .secure-label {
+          font-size: 0;
+        }
+
+        .secure-label svg {
+          width: 15px;
+          height: 15px;
+        }
+
+        .chat-frame {
+          min-height: 400px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar" aria-label="주요 메뉴">
+        <a class="brand" href="#" aria-label="Academic Learning 홈">
+          <span class="brand-mark" aria-hidden="true">AL</span>
+          <span>
+            <span class="brand-name">Academic Learning</span>
+            <span class="brand-caption">AI study workspace</span>
+          </span>
+        </a>
+
+        <div class="nav-label">WORKSPACE</div>
+        <nav class="nav" aria-label="학습 메뉴">
+          <a class="nav-item" href="#">
+            <span class="nav-icon" aria-hidden="true">⌂</span>
+            <span>학습 홈</span>
+          </a>
+          <a class="nav-item" href="#" aria-current="page">
+            <span class="nav-icon" aria-hidden="true">✦</span>
+            <span>AI 학습 코치</span>
+          </a>
+          <a class="nav-item" href="#">
+            <span class="nav-icon" aria-hidden="true">◷</span>
+            <span>학습 기록</span>
+          </a>
+          <a class="nav-item" href="#">
+            <span class="nav-icon" aria-hidden="true">▤</span>
+            <span>내 학습 자료</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-spacer"></div>
+        <div class="sidebar-note">
+          <div class="note-top"><span class="sparkle">✧</span> 오늘의 학습 팁</div>
+          <p>작은 질문 하나가 큰 이해로 이어져요. 편하게 물어보세요.</p>
+        </div>
+        <div class="profile">
+          <div class="avatar" aria-hidden="true">학</div>
+          <div>
+            <div class="profile-name">학습자</div>
+            <div class="profile-subtitle">나의 학습 공간</div>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div class="breadcrumb">
+            <span>학습 공간</span>
+            <span class="breadcrumb-separator">/</span>
+            <strong>AI 학습 코치</strong>
+          </div>
+          <div class="topbar-right">
+            <span class="date-label">나만의 속도로 배우는 오늘</span>
+            <div class="top-avatar" aria-hidden="true">학</div>
+          </div>
+        </header>
+
+        <section class="content" aria-labelledby="page-title">
+          <div class="intro">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR AI STUDY PARTNER</div>
+              <h1 id="page-title">질문하고, 이해하고, 성장하세요.</h1>
+              <p class="intro-copy">
+                막히는 개념부터 더 깊이 알고 싶은 주제까지,<br />
+                AI 학습 코치와 함께 차근차근 풀어보세요.
+              </p>
+            </div>
+            <div class="session-pill"><span class="session-dot"></span> 코치 연결됨</div>
+          </div>
+
+          <section class="chat-card" aria-label="AI 학습 코치 대화">
+            <div class="chat-card-header">
+              <div class="assistant-info">
+                <div class="assistant-mark" aria-hidden="true">✦</div>
+                <div>
+                  <div class="assistant-name">AI 학습 코치</div>
+                  <div class="assistant-caption">궁금한 내용을 자유롭게 질문해 보세요</div>
+                </div>
+              </div>
+              <div class="secure-label">
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path
+                    d="M4.2 6.7V5.1a3.8 3.8 0 0 1 7.6 0v1.6M3 6.7h10v7H3v-7Z"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.4"
+                  />
+                  <circle cx="8" cy="10.1" r=".8" fill="currentColor" />
+                </svg>
+                대화는 안전하게 보호됩니다
+              </div>
+            </div>
+            <iframe
+              class="chat-frame"
+              title="AI 학습 코치 채팅"
+              src="https://copilotstudio.microsoft.com/environments/Default-bc52be20-d18a-4e38-a913-eec0a4df586e/bots/cre2b_ai_Bq5gwp/webchat?__version__=2&amp;enableFileAttachment=false&amp;cliAgent=true"
+              frameborder="0"
+              allow="microphone"
+            ></iframe>
+          </section>
+          <p class="below-note">
+            <span class="info-icon" aria-hidden="true">i</span>
+            AI가 제공하는 답변은 학습 참고용입니다. 중요한 내용은 신뢰할 수 있는 자료로 함께 확인해 주세요.
+          </p>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
